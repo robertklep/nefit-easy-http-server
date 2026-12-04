@@ -4,7 +4,7 @@ HTTP server to access Nefit/Bosch XMPP backend over HTTP.
 
 ## Installation
 
-_This library requires Node.js 6.0.0 or later!_
+Requires Node.js 22.13.0 or later.
 
 ```
 $ npm i nefit-easy-http-server -g
@@ -16,18 +16,10 @@ This will install the `easy-server` CLI tool in a well-known "bin/" directory (`
 
 @balk77 has created a Docker image to easily install and run the HTTP server. More information [here](https://hub.docker.com/r/balk77/nefit-easy-http-server/).
 
-If you want to build your own Docker image, there's a `Dockerfile` included in this repository.
+Build the production image from the latest published npm release:
 
-## Problems on recent Linux distributions
-
-If you're having problems getting any data from the HTTP server, and you're using a recent Linux distribution (for instance, Raspbian Buster), take a look at [this comment](https://github.com/robertklep/nefit-easy-http-server/issues/35#issuecomment-510818042).
-
-In short: OpenSSL defaults have changed to require a minimum TLS version and cipher implementation. These defaults cause the Nefit client code to not be able to connect to the Nefit/Bosch backend.
-
-The solution is mentioned [here](https://www.debian.org/releases/stable/amd64/release-notes/ch-information.en.html#openssl-defaults): edit the file `/etc/ssl/openssl.cnf` and change the following keys to these values:
-```
-MinProtocol = None
-CipherString = DEFAULT
+```sh
+docker build -t nefit-easy:prod .
 ```
 
 ## Usage

@@ -1,12 +1,12 @@
 {
   "name": "nefit-easy-http-server",
-  "version": "5.0.4",
+  "version": "6.0.0",
   "description": "Nefit Easy™ HTTP server",
   "bin": {
     "easy-server": "./bin/easy-server"
   },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node --test"
   },
   "repository": {
     "type": "git",
@@ -18,16 +18,15 @@
     "url": "https://github.com/robertklep/nefit-easy-http-server/issues"
   },
   "engines": {
-    "node": ">=4"
+    "node": ">=22.13.0"
   },
   "homepage": "https://github.com/robertklep/nefit-easy-http-server#readme",
   "dependencies": {
-    "bluebird": "^3.4.6",
-    "body-parser": "^1.18.3",
-    "cors": "^2.8.4",
+    "bluebird": "^3.7.2",
+    "cors": "^2.8.6",
     "docopt": "^0.6.2",
-    "express": "^4.16.3",
-    "morgan": "^1.10.0",
-    "nefit-easy-commands": "^3.0.5"
+    "express": "^5.3.0",
+    "morgan": "^1.12.1",
+    "nefit-easy-commands": "^4.0.0"
   }
 }
