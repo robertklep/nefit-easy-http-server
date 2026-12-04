@@ -1,8 +1,9 @@
-FROM node:10.13.0-alpine
+FROM node:26-alpine
 
-RUN npm install nefit-easy-http-server -g
+ENV NODE_ENV=production
+RUN npm install --global --omit=dev nefit-easy-http-server
 
 ENV NEFIT_IP="127.0.0.1"
 ENV NEFIT_PORT=3000
 
-CMD easy-server --host=$NEFIT_IP --port=$NEFIT_PORT
+CMD exec easy-server --host="$NEFIT_IP" --port="$NEFIT_PORT"
